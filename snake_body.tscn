@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bx0ppabgeuum2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_318k2"]
+bg_color = Color(0.06666667, 0.6627451, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 20
+anti_aliasing = false
+
+[node name="snake_body" type="Panel" unique_id=1324577334]
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_318k2")

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bgqr6mdpl8p30"]
+
+[ext_resource type="Script" uid="uid://ch1p3enjab5ax" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ba886hyef2i3x" path="res://assets/bg.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bumo4bo6j0oho" path="res://canvas_layer.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bx0ppabgeuum2" path="res://snake_body.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://btuo6akus7wtr" path="res://area_2d.gd" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://ce4j05snnn344" path="res://assets/apple.png" id="6_272bh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5vw27"]
+radius = 36.249138
+
+[node name="Main" type="Node" unique_id=1053398549]
+script = ExtResource("1_0xm2m")
+snake_scene = ExtResource("4_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=87590792]
+texture = ExtResource("1_ig7tw")
+offset = Vector2(500, 550)
+
+[node name="HUD" parent="." unique_id=793914280 instance=ExtResource("2_0xm2m")]
+
+[node name="snake_body" parent="." unique_id=1324577334 instance=ExtResource("4_1bvp3")]
+offset_left = -21.0
+offset_top = -16.0
+offset_right = 26.0
+offset_bottom = 31.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1471583083]
+wait_time = 0.1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=587942416]
+position = Vector2(2, 2)
+script = ExtResource("5_7mycd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1557655807]
+position = Vector2(25, 25)
+shape = SubResource("CircleShape2D_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=833129525]
+scale = Vector2(1.04, 1)
+texture = ExtResource("6_272bh")
+centered = false
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
