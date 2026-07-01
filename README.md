@@ -4,11 +4,25 @@ A classic 2D Snake game built from scratch using **Godot Engine 4.6** and **GDSc
 
 ---
 
-### 🎮 Gameplay Mechanics & Features
+### 🎮 Gameplay Mechanics & Visuals
 
-* **Grid-Based Movement System:** The game operates on a precise $20 \times 20$ grid with cells sized at $50\text{px}$, ensuring absolute accuracy for collision and movement.
+Here are key gameplay sequences visualized from the current Godot implementation:
+
+#### 1. Smart Screen Wrapping (Using `fposmod`)
+Visual representation of the seamless screen-wrapping mechanic. The snake head strikes a screen edge and instantly teleports to the opposite boundary without any logic breaks, allowing the endless loop.
+
+<img width="800" height="450" alt="snake_game1" src="https://github.com/user-attachments/assets/369cd200-9a9b-4993-8da0-b97db8e34664" />
+
+
+#### 2. Classic Gameplay: Eating & Self-Collision
+A classic gameplay loop showing the snake navigating to the red apple, consuming it (Score increase, new segment added), and then immediately failing the game upon self-collision (hitting its own tail).
+
+<img width="800" height="450" alt="snake_game2" src="https://github.com/user-attachments/assets/404e9305-64c4-4db4-83ca-009351b3be0e" />
+
+
+#### Feature Details:
+* **Grid-Based Movement System:** The game operates on a precise 20x20 grid with cells sized at 50px, ensuring absolute accuracy for collision and movement.
 * **Follow-The-Leader Logic:** Tail segments dynamically track and inherit the exact previous grid position of the leading segment ahead of them on every timer tick.
-* **Smart Screen Wrapping:** Built-in seamless wrapping using `fposmod`. When the snake hits a screen boundary, it safely teleports to the opposite side without breaking the game loop.
 * **Safe Anti-Spawning Food System:** Food randomly relocates upon consumption, utilizing a safety verification loop (`while` constraint) to ensure it never spawns directly on top of the snake's body.
 * **Dual Control Response:** Implements responsive direction locking to prevent the snake from reversing into its own neck accidentally.
 
